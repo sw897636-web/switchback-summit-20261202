@@ -193,6 +193,7 @@ function runGame() {
       }
     }
     if (screen === SCREEN_PAUSED) accumulator = 0;
+    input.setTouchVisible(screen === SCREEN_PLAY || screen === SCREEN_COUNTDOWN || screen === SCREEN_PAUSED);
     renderer.draw(world, screen);
   }
 

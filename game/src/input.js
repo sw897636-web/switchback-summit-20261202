@@ -12,6 +12,34 @@ export function createInput(canvas) {
   let actions = 0;
   let click = null;
 
+  // Touch buttons (see index.html): each button carries data-key with the
+  // keyboard code it holds while pressed, so touch drives the same keys.
+  const touch = document.getElementById('touch');
+  function setTouchVisible(visible) {
+    if (touch) touch.classList.toggle('on', visible);
+  }
+  function bindTouch() {
+    if (!touch) return;
+    for (const button of touch.querySelectorAll('[data-key]')) {
+      const code = button.dataset.key;
+      button.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        try { button.setPointerCapture(event.pointerId); } catch { /* older browsers */ }
+        keys.add(code);
+      });
+      const release = (event) => {
+        event.preventDefault();
+        keys.delete(code);
+      };
+      button.addEventListener('pointerup', release);
+      button.addEventListener('pointercancel', release);
+      button.addEventListener('pointerleave', release);
+      button.addEventListener('lostpointercapture', release);
+    }
+    touch.addEventListener('contextmenu', (event) => event.preventDefault());
+  }
+  bindTouch();
+
   function codeToAction(code) {
     if (code === 'Enter' || code === 'Space') return ACTION_CONFIRM;
     if (code === 'KeyP' || code === 'Escape') return ACTION_PAUSE;
@@ -41,6 +69,7 @@ export function createInput(canvas) {
   window.addEventListener('blur', () => keys.clear());
 
   return {
+    setTouchVisible,
     /** Steering and pedals this frame: { throttle, brake, steer, drift }. */
     drive() {
       const left = keys.has('ArrowLeft') || keys.has('KeyA');

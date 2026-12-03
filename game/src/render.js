@@ -683,7 +683,7 @@ export function createRenderer(canvas) {
     ctx.fill();
     text(ctx, 'START RACE', width / 2, btnY + 41, 26, '#20242c', 'center', 900);
     buttons.push({ id: 'start', x: btnX, y: btnY, w: startW, h: startH });
-    text(ctx, 'Arrows / WASD to drive · Space to drift · P to pause · Click the cards to choose', width / 2, 664, 14, PALETTE.muted, 'center', 600);
+    text(ctx, 'Arrows / WASD or touch buttons to drive · Space / DRIFT to drift · P to pause · Click the cards to choose', width / 2, 664, 14, PALETTE.muted, 'center', 600);
   }
 
   function drawPaused() {
